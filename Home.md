@@ -1,1 +1,46 @@
-Welcome to the rocko-daw wiki!
+# Rocko DAW Wiki
+
+**Rocko DAW** is an AI-native, multi-track Digital Audio Workstation built as a self-contained **Rocko App** (`agent-rocko-app`) for [Agent Rocko](https://github.com/aivrar/AgentRocko).
+
+---
+
+## Install in Agent Rocko
+1. Open **Apps** in Agent Rocko (or **Rocko App Manager**).
+2. Search GitHub for `rocko-daw` (topic `agent-rocko-app`) or paste `https://github.com/aivrar/rocko-daw`.
+3. Review the preflight permissions (`data.read`, `data.write`) and click **Install**.
+4. Open **Rocko DAW** on Canvas — it runs immediately with zero external downloads.
+
+---
+
+## Quick Start
+1. Click **Starter Groove** in the top transport bar to load a 3-track Drums + Analog Bass + Synth Chords pattern.
+2. Press **Play** to audition via the built-in zero-CDN Web Audio polyphonic synth engine.
+3. Select any track on the left to edit notes in the clickable 16th-note **Piano Roll**, change instrument voices (`synth`, `piano`, `bass`, `drums`), or adjust Mute / Solo / Volume.
+4. Click **Export MIDI** to download a Standard MIDI File (`.mid`), or **AI Track Brief** to generate a structured prompt for Rocko's native **Stable Audio Lab**, **ACE-Step 1.5**, **Chatterbox TTS**, **`python-audio-separator`**, or agent-driven MIDI composition (`project_edit`).
+
+---
+
+## Native Agent Rocko Audio Bridges
+Core Rocko DAW stays lean and MIT-licensed by bridging to Agent Rocko's built-in optional engines rather than duplicating them:
+- **21 native CAS DSP effects** (`media.audio`: EQ, reverb, echo, compressor, de-reverb, de-ess, noise gate, tempo/pitch, LUFS/peak normalize)
+- **Stem separation** (`media.audio` `stem_*` powered by optional `python-audio-separator` — Demucs & RoFormer)
+- **AI music & SFX** (`ACE-Step 1.5` with LoRA/Base tasks, `Stable Audio Lab` with Control audio, `MiniMax Music`, `Chatterbox TTS + Voice Conversion`)
+
+---
+
+## Optional Companion Sub-Packs & Updates
+Click **Optional Packs** inside Rocko DAW to inspect, toggle, or view safe side-by-side update plans for heavy or GPLv3 companions (each lives in its own isolated app/venv so core Rocko DAW and core Agent Rocko stay MIT-clean):
+- **`analysis`** (`basic-pitch`, `all-in-one`, `librosa`) — Audio-to-MIDI & song structure analysis
+- **`essentia`** — Extended MIR audio descriptors
+- **`fx`** (`spotify/pedalboard`, GPL-3.0) — Studio FX chains & VST3/LV2 plugin host
+- **`synths`** (`Surge XT`, `Vital`, `LSP`, `Calf`, `Cardinal`, `SuperCollider`, GPL-3.0) — Open-source instruments & modular synthesis
+- **`heart`** (`HeartMuLa/heartlib`, isolated Python 3.12) — Additional open music generation
+- **`deformer`** (`facebookresearch/DeFormer`) — 12-stem instrument separation
+
+### Side-by-Side Upgrades
+Project data lives exclusively in `rocko-daw`'s isolated SQLite database. Companion packs hold zero project data, so you can install a new version side-by-side, verify it, switch preference, and roll back cleanly at any time.
+
+---
+
+## Tool Reference
+`project_list`, `project_create`, `project_read`, `project_edit`, `midi_import`, `midi_export`, `midi_render` (optional FluidSynth CLI + `.sf2`), `pack_list`, `pack_set`, `pack_update_plan`.
