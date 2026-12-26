@@ -6,6 +6,13 @@
 
 ---
 
+## What's New in `v0.3.0` (Game SFX Lab & Track FX Rack)
+- **Deterministic Game SFX Synthesizer (`sfx_generate`):** Generate seeded 44.1 kHz PCM WAV arcade/game sound effects (`laser`, `explosion`, `jump`, `coin`, `hit`, `powerup`, `blip`, `select`) with SHA-256 receipts ready for **Rocko Game Studio**.
+- **Per-Track Web Audio FX Rack (`fx_chain_set`):** Editable per-track DSP chains (`reverb`, `delay`, `chorus`, `bitcrusher`, `lowpass`, `compressor`) with optimistic revision locking (`409` on conflict) and dedicated Canvas UI (`ui/fx_rack.js`, `ui/labs.js`).
+- **Pure-Stdlib Isolated Base (`isolate_from_shared: true`, `requirements: []`):** `13` tools, `26/26` Linux Python 3.14 tests (`0` `ResourceWarning`s), [`docs/SKILL.md`](https://github.com/aivrar/rocko-daw/blob/main/docs/SKILL.md).
+
+---
+
 ## Install in Agent Rocko
 1. Open **Apps** in Agent Rocko (or **Rocko App Manager**).
 2. Search GitHub for `rocko-daw` (topic `agent-rocko-app`) or paste `https://github.com/aivrar/rocko-daw`.
@@ -45,11 +52,12 @@ Project data lives exclusively in `rocko-daw`'s isolated SQLite database. Compan
 ---
 
 ## Tool Reference
-`project_list`, `project_create`, `project_read`, `project_edit`, `midi_import`, `midi_export`, `midi_render` (optional FluidSynth CLI + `.sf2`), `pack_list`, `pack_set`, `pack_update_plan`.
+`project_list`, `project_create`, `project_read`, `project_edit`, `midi_import`, `midi_export`, `midi_render` (optional FluidSynth CLI + `.sf2`), `pack_list`, `pack_set`, `pack_update_plan`, `ace_flash_plan`, `sfx_generate`, `fx_chain_set`.
 
 ---
 
 ## Agent Rocko Ecosystem
 
 - **Core Workspace:** [Agent Rocko](https://github.com/aivrar/AgentRocko) · [agentrocko.com](https://agentrocko.com/) · [User Manual](https://agentrocko.com/manual/) · [Windows `.exe` Releases](https://github.com/aivrar/AgentRocko/releases/latest)
-- **All 7 Official Rocko Apps:** [Rocko App Manager](https://github.com/aivrar/rocko-app-manager) · [Rocko DAW](https://github.com/aivrar/rocko-daw) · [Rocko 3D Studio](https://github.com/aivrar/rocko-3d-studio) · [Rocko LoRA Studio](https://github.com/aivrar/rocko-lora-studio) · [Rocko Talking Studio](https://github.com/aivrar/rocko-talking-studio) · [Rocko Torrent](https://github.com/aivrar/rocko-torrent) · [Rocko Train Studio](https://github.com/aivrar/rocko-train-studio)
+- **All 11 Official MIT Rocko Apps:** [Rocko App Manager](https://github.com/aivrar/rocko-app-manager) · [Rocko DAW](https://github.com/aivrar/rocko-daw) · [Rocko 3D Studio](https://github.com/aivrar/rocko-3d-studio) · [Rocko Game Studio](https://github.com/aivrar/rocko-game-studio) · [Rocko CAD Studio](https://github.com/aivrar/rocko-cad-studio) · [Rocko Motion Studio](https://github.com/aivrar/rocko-motion-studio) · [Rocko Code IDE](https://github.com/aivrar/rocko-code-ide) · [Rocko LoRA Studio](https://github.com/aivrar/rocko-lora-studio) · [Rocko Talking Studio](https://github.com/aivrar/rocko-talking-studio) · [Rocko Torrent](https://github.com/aivrar/rocko-torrent) · [Rocko Train Studio](https://github.com/aivrar/rocko-train-studio)
+- **5 Official Curated MIT Skill Packs ([`topic:agent-rocko-skill`](https://github.com/topics/agent-rocko-skill)):** [Rocko GameDev Skills](https://github.com/aivrar/rocko-gamedev-skills) · [Rocko 3D Blender Skills](https://github.com/aivrar/rocko-3d-blender-skills) · [Rocko Motion Video Skills](https://github.com/aivrar/rocko-motion-video-skills) · [Rocko UI Craft Skills](https://github.com/aivrar/rocko-ui-craft-skills) · [Rocko Gemini Dev Skills](https://github.com/aivrar/rocko-gemini-dev-skills)
